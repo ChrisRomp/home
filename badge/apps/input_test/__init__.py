@@ -8,21 +8,19 @@ sys.path.insert(0, APP_DIR)
 
 import machine
 
-import brand
-
 badge.mode(HIRES | VSYNC)
 
 screen.font = font.sins
 screen.antialias = image.X4
 
-BG = brand.GRAY_6
-OUTLINE = brand.GRAY_4
-LABEL = brand.GRAY_3
-VALUE = brand.GRAY_1
-TOUCH_ON = brand.GREEN_2
-BUTTON_ON = brand.GREEN_4
-ACCENT = brand.GREEN_1
-ON_ACCENT = brand.BLACK
+BG = color.rgb(13, 17, 23)
+OUTLINE = color.rgb(48, 54, 61)
+LABEL = color.rgb(139, 148, 158)
+VALUE = color.rgb(230, 237, 243)
+TOUCH_ON = color.rgb(63, 220, 155)
+BUTTON_ON = color.rgb(35, 134, 54)
+ACCENT = color.rgb(126, 231, 135)
+ON_ACCENT = color.rgb(0, 0, 0)
 
 _, LINE = screen.measure_text("Ag")
 LINE += 2
@@ -40,10 +38,10 @@ DPAD = (
 )
 
 ROUND_PADS = (
-    ("MN", BUTTON_MENU, 116, 96, 14),
-    ("HM", BUTTON_HOME, 116, 138, 14),
-    ("SEL", BUTTON_SELECT, 156, 92, 17),
-    ("BK", BUTTON_BACK, 156, 142, 17),
+    ("SE", BUTTON_MENU, 116, 96, 14),
+    ("ST", BUTTON_HOME, 116, 138, 14),
+    ("B", BUTTON_SELECT, 156, 92, 17),
+    ("A", BUTTON_BACK, 156, 142, 17),
 )
 
 PHYSICAL = (
@@ -60,10 +58,10 @@ ACTIONS = (
     ("DOWN", BUTTON_DOWN),
     ("LEFT", BUTTON_LEFT),
     ("RIGHT", BUTTON_RIGHT),
-    ("SEL", BUTTON_SELECT),
-    ("BACK", BUTTON_BACK),
-    ("MENU", BUTTON_MENU),
-    ("HOME", BUTTON_HOME),
+    ("B", BUTTON_SELECT),
+    ("A", BUTTON_BACK),
+    ("SELECT", BUTTON_MENU),
+    ("START", BUTTON_HOME),
 )
 
 DIVIDER_X = 180

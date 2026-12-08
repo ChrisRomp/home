@@ -264,6 +264,25 @@ The input test app shows eight touch-backed logical actions:
 | Menu pad | `BUTTON_MENU` |
 | Home pad | `BUTTON_HOME` |
 
+These are firmware **UI action names**, not the printed gamepad labels.
+A guided pad test on a GitHub Badger 2350 with the 2026-10-13 firmware confirmed
+the following labels when held inverted, with the D-pad on the left:
+
+| Printed gamepad pad | Firmware action |
+| --- | --- |
+| Select | `BUTTON_MENU` |
+| Start | `BUTTON_HOME` |
+| B | `BUTTON_SELECT` |
+| A | `BUTTON_BACK` |
+
+The firmware rotates the logical D-pad directions; the four action mappings
+remain the same in either orientation. Simultaneous Right+A was also observed.
+Use `badge.touched()` for these action pads when distinguishing them from the
+physical switches. `badge.buttons.pressed()` / `badge.buttons.held()` report
+the physical switches separately. In particular, the printed Start pad must
+not be confused with pressing the physical Home button, which normally exits
+to the launcher. `apps/input_test/` displays the printed pad labels.
+
 The source does not identify which physical `CAP1` through `CAP8` net maps to
 each logical action. Firmware orientation handling may also change the logical
 meaning of directional pads, so applications must not depend on CAP channel
