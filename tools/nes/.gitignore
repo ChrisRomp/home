@@ -1,0 +1,4 @@
+build-*/
+.mpy_ld_cache-*
+nescore.mpy
+micropython/
